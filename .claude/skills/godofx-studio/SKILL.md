@@ -9,6 +9,10 @@ If you can only read files, use examples/ribbon.json to return a complete edited
 
 Run commands at the repository root. Use Python 3.9+ and Godot 4.7.2. Set GODOT to the executable if needed. Render and extract require a graphical session. Start with `python3 harness/run.py check`.
 
+## Multi-stage effects and visual QA
+
+For creature attacks, terrain destruction, chained hits, finishers or cinematic VFX, read [the art direction guide](docs/art-direction.md) first. Build a directly playable scene in local/ and run `python3 harness/visual.py local/demo.tscn --frames 180 --beats 60 90 120` with the actual timing. Inspect sheet.png and the impact frames, refine and repeat. Check the scene's hit events separately. The short ink2 format below is for individual strokes.
+
 ## Author a new effect
 
 1. Establish the camera, sweep direction, weapon tip path, contact frame, silhouette and decay. Match motion before adding glow. Keep the character readable at the contact point.

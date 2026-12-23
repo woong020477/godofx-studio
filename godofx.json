@@ -4,12 +4,110 @@
   "instructions": "SKILL.md",
   "example": "examples/ribbon.json",
   "working_directory": "repository root",
-  "runtime": {"python": ">=3.9", "godot_tested": "4.7.2", "godot_executable_env": "GODOT"},
+  "runtime": {
+    "python": ">=3.9",
+    "godot_tested": "4.7.2",
+    "godot_executable_env": "GODOT"
+  },
   "commands": {
-    "describe": {"argv": ["python3","harness/run.py","describe"], "requires": ["python"]},
-    "check": {"argv": ["python3","harness/run.py","check","--json"], "requires": ["python","godot"]},
-    "render": {"argv": ["python3","harness/run.py","render","examples/ribbon.json","--json"], "requires": ["python","godot","display"], "input": "ink2 JSON", "outputs": ["effect.tscn","preview.png","report.json"]},
-    "extract": {"argv": ["python3","harness/run.py","extract","local/clip.mp4","--start","44","--end","67","--json"], "requires": ["python","godot","display","ffmpeg","user-provided video"], "frames": "zero-based inclusive", "outputs": ["effect.tscn","preview.png","report.json","tracks.json"]}
+    "describe": {
+      "argv": [
+        "python3",
+        "harness/run.py",
+        "describe"
+      ],
+      "requires": [
+        "python"
+      ]
+    },
+    "check": {
+      "argv": [
+        "python3",
+        "harness/run.py",
+        "check",
+        "--json"
+      ],
+      "requires": [
+        "python",
+        "godot"
+      ]
+    },
+    "render": {
+      "argv": [
+        "python3",
+        "harness/run.py",
+        "render",
+        "examples/ribbon.json",
+        "--json"
+      ],
+      "requires": [
+        "python",
+        "godot",
+        "display"
+      ],
+      "input": "ink2 JSON",
+      "outputs": [
+        "effect.tscn",
+        "preview.png",
+        "report.json"
+      ]
+    },
+    "extract": {
+      "argv": [
+        "python3",
+        "harness/run.py",
+        "extract",
+        "local/clip.mp4",
+        "--start",
+        "44",
+        "--end",
+        "67",
+        "--json"
+      ],
+      "requires": [
+        "python",
+        "godot",
+        "display",
+        "ffmpeg",
+        "user-provided video"
+      ],
+      "frames": "zero-based inclusive",
+      "outputs": [
+        "effect.tscn",
+        "preview.png",
+        "report.json",
+        "tracks.json"
+      ]
+    },
+    "visual": {
+      "argv": [
+        "python3",
+        "harness/visual.py",
+        "local/demo.tscn",
+        "--frames",
+        "180",
+        "--beats",
+        "60",
+        "90",
+        "120"
+      ],
+      "requires": [
+        "python",
+        "godot",
+        "display",
+        "ffmpeg with libx264",
+        "trusted demo scene"
+      ],
+      "outputs": [
+        "preview.mp4",
+        "sheet.png",
+        "metrics.json",
+        "report.json",
+        "numbered PNG frames"
+      ],
+      "instructions": "docs/art-direction.md",
+      "failure": "Review failures return exit 1 with JSON on stdout. Runtime errors use stderr."
+    }
   },
   "success": "Exit 0, one JSON object on stdout. Render and extract return report and artifacts keyed by filename.",
   "failure": "Nonzero exit, diagnostics on stderr"
