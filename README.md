@@ -6,12 +6,19 @@ Godot용 전투 이펙트 편집기입니다. 베지어 패스로 검광을 그�
 
 ## AI와 시작하기 · AI quick start
 
-Clone the repository and open its root in your coding agent. Claude Code reads CLAUDE.md. Other agents can read [AGENTS.md](AGENTS.md) and the [portable skill](.agents/skills/godofx-studio/SKILL.md) directly. No AI service key is required for the local harness.
+**[SKILL.md](SKILL.md) · [JSON command manifest](godofx.json) · [Editable example](examples/ribbon.json)**
+
+Any assistant with repository access can start from the root SKILL.md. No vendor login or hidden directory is required. A chat-only assistant can return editable JSON. Running Godot requires a local execution environment.
+
+링크를 읽을 수 있는 AI에는 아래 문장을 전달하세요. 도구별 자동 탐색을 지원하지 않아도 루트 파일만으로 작업 절차를 확인할 수 있습니다.
+
+> https://github.com/woong020477/godofx-studio 의 SKILL.md와 godofx.json을 읽고 원하는 이펙트를 만들어줘. 실행 환경이 있으면 하네스로 검증하고, 없으면 examples/ribbon.json을 바탕으로 편집한 전체 JSON을 줘.
 
 ```sh
 git clone https://github.com/woong020477/godofx-studio.git
 cd godofx-studio
-python3 harness/run.py check
+python3 harness/run.py describe
+python3 harness/run.py check --json
 python3 harness/run.py render examples/ribbon.json
 # Optional local video, inclusive source frames
 python3 harness/run.py extract local/clip.mp4 --start 44 --end 67

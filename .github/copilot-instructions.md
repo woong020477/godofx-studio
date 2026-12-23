@@ -1,0 +1,1 @@
+Read SKILL.md and godofx.json at the repository root before authoring VFX. Follow AGENTS.md for repository edits. Run python3 harness/run.py describe for the local CLI contract. If execution is unavailable, provide editable ink2 JSON and state that it is untested.
