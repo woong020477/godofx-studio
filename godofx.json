@@ -106,7 +106,27 @@
         "numbered PNG frames"
       ],
       "instructions": "docs/art-direction.md",
-      "failure": "Review failures return exit 1 with JSON on stdout. Runtime errors use stderr."
+      "failure": "Review failures return exit 1 with JSON on stdout. Runtime errors use stderr.",
+      "optional": {
+        "--references": "JSON brief, see examples/ember-references.json. Produces review.html",
+        "--angle": "camera yaw in degrees",
+        "--focus": "world x y z"
+      }
+    },
+    "references": {
+      "argv": [
+        "python3",
+        "harness/references.py",
+        "stone",
+        "floor"
+      ],
+      "requires": [
+        "python",
+        "network"
+      ],
+      "outputs": [
+        "JSON candidate list on stdout"
+      ]
     }
   },
   "success": "Exit 0, one JSON object on stdout. Render and extract return report and artifacts keyed by filename.",

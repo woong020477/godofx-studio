@@ -11,7 +11,7 @@ Run commands at the repository root. Use Python 3.9+ and Godot 4.7.2. Set GODOT 
 
 ## Multi-stage effects and visual QA
 
-For creature attacks, terrain destruction, chained hits, finishers or cinematic VFX, read [the art direction guide](docs/art-direction.md) first. Build a directly playable scene in local/ and run `python3 harness/visual.py local/demo.tscn --frames 180 --beats 60 90 120` with the actual timing. Inspect sheet.png and the impact frames, refine and repeat. Check the scene's hit events separately. The short ink2 format below is for individual strokes.
+For creature attacks, terrain destruction, chained hits, finishers or cinematic VFX, read [the art direction guide](docs/art-direction.md) first. For 3D, search material references with `python3 harness/references.py stone floor` using relevant keywords, record source and application in a JSON brief and review two camera angles with --references and --angle as described in the guide. Build a directly playable scene in local/ and run `python3 harness/visual.py local/demo.tscn --frames 180 --beats 60 90 120` with the actual timing. Inspect sheet.png and the impact frames, refine and repeat. Check the scene's hit events separately. The short ink2 format below is for individual strokes.
 
 ## Author a new effect
 

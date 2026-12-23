@@ -1,0 +1,5 @@
+[
+ {"url":"https://polyhaven.com/a/stone_floor","observation":"Worn cobbles, irregular edges and recessed seams","application":"Dimitrios Savva, Stone Floor CC0. Apply diffuse and OpenGL normals in world coordinates across fractured slabs.","check":"Inspect joints at low angle and displaced rocks on impact."},
+ {"url":"https://realtimevfx.com/t/dragon-attack-houdini-and-niagara-forever/30704?page=2","observation":"Separate body fire, sparks and lingering ground heat","application":"Bind turbulent fire tongues to moving spine samples and let embers escape.","check":"Read the head silhouette through the flames in orbit and dive."},
+ {"url":"https://realtimevfx.com/t/jonathan-hau-yoon-sketch-3-dragons-breath/1444","observation":"Flames break apart as they rise","application":"Erode the tip of a volumetric flame shell with scrolling noise.","check":"Check the column side view for flat planes or a uniform cylinder."}
+]

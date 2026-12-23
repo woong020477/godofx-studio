@@ -117,3 +117,7 @@ Texture Lab 상단 TSCN 버튼으로 저장한다. 현재 합성의 F0–29를 3
 내보낸 .tscn을 Godot 4.7.2 프로젝트에 복사한다. F6 단독 실행 시 내장 스크립트가 카메라를 만든다. 다른 장면의 자식으로 배치하면 게임 카메라를 사용한다. Slash 애니메이션이 1초마다 반복된다. 한 번만 재생하려면 AnimationPlayer에서 Slash의 반복을 끈다. 게임에서 효과를 회전하거나 확대할 때는 GodoFX 루트를 조절한다.
 
 각 프레임마다 메시와 재질을 교체하므로 중간 포즈는 보간되지 않는다. 모든 RGBA 값이 0인 외곽을 프레임별로 잘라내고 선형 필터용 여백과 UV 보정을 적용한다. 이미지 크기를 축소하지 않는다. 예제의 RGBA8 텍스처 데이터는 135 MiB에서 34.34 MiB로 줄었다. 실제 절감량은 이미지에서 효과가 차지하는 면적에 따라 달라진다. 같은 PackedScene을 한 번 로드해 여러 번 instantiate()하면 재질과 텍스처가 공유된다. 각 인스턴스의 AnimationPlayer는 개별적으로 pause(), play(), stop()을 사용할 수 있다. 내장 스크립트에서 advance()를 호출하므로 외부에서 중복 호출하지 않는다. 편집을 계속하려면 Save as로 JSON도 저장한다. 장면은 이펙트 단독이며 캐릭터와 전투 시퀀서는 포함하지 않는다.
+
+## 3D 레퍼런스 검수
+
+`python3 harness/references.py stone floor`로 Poly Haven의 재질을 검색합니다. [예시 파일](examples/ember-references.json)에 출처, 관찰 사항, 적용 방식과 확인할 항목을 기록하세요. visual.py에 `--references examples/ember-references.json`을 추가하면 review.html에 참고 링크와 실제 렌더 프레임이 함께 표시됩니다. 고정 카메라 장면에서는 `--angle -38 --focus 0 1.55 0`처럼 카메라의 회전 각도와 기준점을 지정할 수 있습니다. [검수 가이드](docs/art-direction.md)를 참고하세요.

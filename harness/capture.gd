@@ -16,6 +16,15 @@ func capture():
  var stats = []
  var prev = PackedByteArray()
  for n in count:
+  if args.size() >= 7 and float(args[3]) != 0.0 and n == 0:
+   var cam = root.get_camera_3d()
+   if not cam:
+    push_error("Angle review requires a Camera3D")
+    quit(3)
+    return
+   var pivot = Vector3(float(args[4]),float(args[5]),float(args[6]))
+   var turn = Basis(Vector3.UP, deg_to_rad(float(args[3])))
+   cam.global_transform = Transform3D(turn * cam.global_basis, pivot + turn * (cam.global_position - pivot))
   await RenderingServer.frame_post_draw
   var img = root.get_texture().get_image()
   if img == null or img.save_png(dest + "/%04d.png" % n) != OK:

@@ -44,7 +44,14 @@ def main():
     p.add_argument("--fps",type=int,choices=[24,30,60],default=30)
     p.add_argument("--beats",type=int,nargs="*",default=[])
     p.add_argument("--hd",action="store_true")
+    p.add_argument("--references",type=Path,help="JSON art brief with sources and review criteria")
+    p.add_argument("--angle",type=float,default=0,help="Orbit the active 3D camera in degrees around its focus")
+    p.add_argument("--focus",type=float,nargs=3,default=[0,0,0])
     a = p.parse_args()
+    refs = []
+    if a.references:
+        from references import brief
+        refs = brief(a.references)
     if not 2 <= a.frames <= 900 or any(f<0 or f>=a.frames for f in a.beats):
         p.error("Use 2..900 frames and zero-based beats within the clip")
     scene = a.scene.resolve()
@@ -65,7 +72,7 @@ def main():
             sys.exit(str(dst)+"\n"+log[:4000])
     engine(["--headless","--import"])
     engine(["--resolution","1920x1080" if a.hd else "960x540","--fixed-fps",str(a.fps),
-            "--script","res://harness/capture.gd","--","res://"+scene.relative_to(ROOT).as_posix(),str(dst),str(a.frames)])
+            "--script","res://harness/capture.gd","--","res://"+scene.relative_to(ROOT).as_posix(),str(dst),str(a.frames),str(a.angle),*map(str,a.focus)])
     rows = json.loads((dst/"metrics.json").read_text())
     result = audit(rows,a.beats,a.fps)
     picks = sorted(set([round(i*(a.frames-1)/11) for i in range(12)] + a.beats + [result["peak_frame"],result["peak_change"]]))
@@ -73,7 +80,10 @@ def main():
     subprocess.run(ff+["-an","-c:v","libx264","-crf","16","-pix_fmt","yuv420p","-movflags","+faststart",str(dst/"preview.mp4")],check=True)
     select = "+".join(f"eq(n\\,{i})" for i in picks)
     subprocess.run(ff+["-vf",f"select={select},scale=320:180,tile=4x{(len(picks)+3)//4}","-frames:v","1",str(dst/"sheet.png")],check=True)
-    result.update(directory=str(dst),frames=len(rows),fps=a.fps,sheet_frames=picks,beats=a.beats)
+    if refs:
+        from references import board
+        board(dst,refs,picks)
+    result.update(references=refs,angle=a.angle,focus=a.focus,directory=str(dst),frames=len(rows),fps=a.fps,sheet_frames=picks,beats=a.beats)
     (dst/"report.json").write_text(json.dumps(result,indent=2))
     print(json.dumps(result))
     return 0 if result["ok"] else 1
