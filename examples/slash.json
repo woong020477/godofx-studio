@@ -1,0 +1,102 @@
+{
+  "version": "ink1",
+  "rows": [
+    {
+      "kind": 2,
+      "color": "792bff",
+      "width": 0.185,
+      "offset": -0.027,
+      "opacity": 0.68,
+      "grain": 1.0,
+      "start": 0,
+      "finish": 28,
+      "blend": 1,
+      "seed": 12.0,
+      "enabled": true
+    },
+    {
+      "kind": 1,
+      "color": "7124e7",
+      "width": 0.134,
+      "offset": -0.048,
+      "opacity": 0.92,
+      "grain": 1.0,
+      "start": 0,
+      "finish": 24,
+      "blend": 0,
+      "seed": 12.0,
+      "enabled": true
+    },
+    {
+      "kind": 1,
+      "color": "cb40ff",
+      "width": 0.076,
+      "offset": -0.018,
+      "opacity": 0.95,
+      "grain": 1.0,
+      "start": 2,
+      "finish": 23,
+      "blend": 1,
+      "seed": 30.0,
+      "enabled": true
+    },
+    {
+      "kind": 3,
+      "color": "ec88ff",
+      "width": 0.211,
+      "offset": -0.022,
+      "opacity": 1.0,
+      "grain": 1.0,
+      "start": 2,
+      "finish": 29,
+      "blend": 1,
+      "seed": 30.0,
+      "enabled": true
+    },
+    {
+      "kind": 0,
+      "color": "ff4cc6",
+      "width": 0.013,
+      "offset": -0.118,
+      "opacity": 0.92,
+      "grain": 1.0,
+      "start": 0,
+      "finish": 22,
+      "blend": 1,
+      "seed": 12.0,
+      "enabled": true
+    },
+    {
+      "kind": 0,
+      "color": "fff2dc",
+      "width": 0.021,
+      "offset": 0.013,
+      "opacity": 1.0,
+      "grain": 1.0,
+      "start": 1,
+      "finish": 21,
+      "blend": 1,
+      "seed": 21.0,
+      "enabled": true
+    },
+    {
+      "kind": 4,
+      "color": "fff0c7",
+      "width": 0.159,
+      "offset": 0.013,
+      "opacity": 1.0,
+      "grain": 1.0,
+      "start": 6,
+      "finish": 17,
+      "blend": 1,
+      "seed": 66.0,
+      "enabled": true
+    }
+  ],
+  "frame": 10.0,
+  "bend": 68.0,
+  "angle": -12.0,
+  "twist": 0.24,
+  "tilt": 42.0,
+  "turn": 18.0
+}

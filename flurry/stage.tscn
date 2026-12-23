@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://flurry/stage.gd" id="1"]
+[node name="Afterglow" type="SubViewportContainer"]
+anchor_right=1.0
+anchor_bottom=1.0
+stretch=true
+script=ExtResource("1")

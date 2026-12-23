@@ -1,0 +1,16 @@
+.godot/
+.DS_Store
+__pycache__/
+.env*
+*.log
+*.mp4
+*.mov
+*.webm
+*.zip
+*.person
+output/
+local/
+*.tmp
+
+*.mkv
+*.avi
