@@ -59,8 +59,10 @@ def main():
     def engine(args):
         proc = subprocess.run([godot,"--path",str(ROOT),*args],capture_output=True,text=True,timeout=300)
         log = proc.stdout + proc.stderr
+        with (dst/"godot.log").open("a",encoding="utf-8") as log_file:
+            log_file.write(log)
         if proc.returncode or "ERROR:" in log or ("--script" in args and "CAPTURE COMPLETE" not in log):
-            sys.exit(str(dst)+"\n"+log[-3500:])
+            sys.exit(str(dst)+"\n"+log[:4000])
     engine(["--headless","--import"])
     engine(["--resolution","1920x1080" if a.hd else "960x540","--fixed-fps",str(a.fps),
             "--script","res://harness/capture.gd","--","res://"+scene.relative_to(ROOT).as_posix(),str(dst),str(a.frames)])
